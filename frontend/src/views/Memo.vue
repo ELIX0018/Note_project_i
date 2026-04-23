@@ -24,6 +24,10 @@
           <el-icon><Share /></el-icon>
           分派给他人
         </el-button>
+        <el-button type="warning" @click="goToGantt">
+          <el-icon><Calendar /></el-icon>
+          甘特图视图
+        </el-button>
         <el-button type="default" @click="loadMemos">
           <el-icon><Refresh /></el-icon>
           刷新
@@ -526,6 +530,10 @@ const handleAssign = async () => {
   } finally {
     assigning.value = false
   }
+}
+
+const goToGantt = () => {
+  router.push('/gantt')
 }
 
 const handleLogout = () => {

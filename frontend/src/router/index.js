@@ -21,6 +21,12 @@ const routes = [
     name: 'Memo',
     component: () => import('@/views/Memo.vue'),
     meta: { requiresAuth: true }
+  },
+  {
+    path: '/gantt',
+    name: 'Gantt',
+    component: () => import('@/views/Gantt.vue'),
+    meta: { requiresAuth: true }
   }
 ]
 

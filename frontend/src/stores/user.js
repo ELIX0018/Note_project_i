@@ -79,6 +79,11 @@ export const useUserStore = defineStore('user', () => {
     return response.data
   }
 
+  async function getUserMemos(userId) {
+    const response = await api.get(`/memos/user/${userId}`)
+    return response.data
+  }
+
   return {
     user,
     token,
@@ -91,6 +96,7 @@ export const useUserStore = defineStore('user', () => {
     createMemo,
     updateMemo,
     deleteMemo,
-    assignMemo
+    assignMemo,
+    getUserMemos
   }
 })

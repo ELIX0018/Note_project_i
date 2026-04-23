@@ -251,6 +251,41 @@ def delete_memo(memo_id):
     
     return jsonify({'message': '备忘录删除成功'}), 200
 
+@app.route('/api/memos/user/<user_id>', methods=['GET'])
+@jwt_required()
+def get_user_memos(user_id):
+    current_user_id = get_jwt_identity()
+    
+    target_user = User.query.filter_by(id=user_id).first()
+    if not target_user:
+        return jsonify({'message': '用户不存在'}), 404
+    
+    memos = Memo.query.filter_by(user_id=user_id).all()
+    
+    def sort_key(memo):
+        now = datetime.utcnow()
+        time_diff = abs((memo.start_time - now).total_seconds())
+        
+        urgency_order = {
+            '紧急': 0,
+            '高': 1,
+            '普通': 2,
+            '低': 3
+        }
+        
+        return (
+            time_diff < 3600,
+            -urgency_order.get(memo.urgency, 2),
+            memo.created_at
+        )
+    
+    sorted_memos = sorted(memos, key=sort_key, reverse=True)
+    
+    return jsonify({
+        'user': target_user.to_dict(),
+        'memos': [memo.to_dict() for memo in sorted_memos]
+    }), 200
+
 @app.route('/api/memos/assign', methods=['POST'])
 @jwt_required()
 def assign_memo():
