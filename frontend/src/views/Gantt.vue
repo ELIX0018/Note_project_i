@@ -484,43 +484,45 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 30px;
+  padding: 0 20px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  height: 50px;
 }
 
 .header-left {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 15px;
 }
 
 .app-title {
   color: #fff;
-  font-size: 24px;
+  font-size: 20px;
   margin: 0;
 }
 
 .header-right {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 15px;
 }
 
 .user-info {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   color: #fff;
+  font-size: 13px;
 }
 
 .user-icon {
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .main {
   flex: 1;
   background: #f5f7fa;
-  padding: 20px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -530,20 +532,20 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 20px;
-  margin-bottom: 15px;
+  gap: 10px;
+  margin-bottom: 10px;
   flex-wrap: wrap;
 }
 
 .view-controls {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .current-range {
-  font-size: 14px;
+  font-size: 13px;
   color: #606266;
   font-weight: 500;
 }
@@ -551,7 +553,7 @@ onMounted(() => {
 .user-switch {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   align-items: flex-end;
 }
 
@@ -561,26 +563,26 @@ onMounted(() => {
 
 .legend-bar {
   display: flex;
-  gap: 20px;
-  margin-bottom: 15px;
-  padding: 10px 15px;
+  gap: 15px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
   background: #fff;
-  border-radius: 8px;
+  border-radius: 6px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .legend-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: 4px;
+  font-size: 11px;
   color: #606266;
 }
 
 .legend-color {
-  width: 16px;
-  height: 16px;
-  border-radius: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
 }
 
 .legend-color.my-event {
@@ -598,8 +600,8 @@ onMounted(() => {
 .gantt-wrapper {
   flex: 1;
   background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -621,21 +623,20 @@ onMounted(() => {
 
 .time-header {
   display: flex;
-  border-bottom: 2px solid #e4e7ed;
+  border-bottom: 1px solid #e4e7ed;
   background: #fafafa;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  flex-shrink: 0;
 }
 
 .time-row-label {
-  width: 80px;
-  min-width: 80px;
-  padding: 10px;
+  width: 50px;
+  min-width: 50px;
+  padding: 6px;
   text-align: center;
   font-weight: 600;
   color: #606266;
   border-right: 1px solid #e4e7ed;
+  font-size: 11px;
 }
 
 .time-columns {
@@ -646,11 +647,12 @@ onMounted(() => {
 
 .time-column {
   flex: 1;
-  min-width: 100px;
-  padding: 8px;
+  min-width: 70px;
+  max-width: 120px;
+  padding: 4px 2px;
   text-align: center;
   border-right: 1px solid #e4e7ed;
-  font-size: 13px;
+  font-size: 11px;
 }
 
 .time-column.is-today {
@@ -663,13 +665,12 @@ onMounted(() => {
 }
 
 .day-label {
-  font-size: 11px;
+  font-size: 10px;
   color: #909399;
-  margin-bottom: 2px;
 }
 
 .date-label {
-  font-size: 14px;
+  font-size: 11px;
   color: #303133;
 }
 
@@ -677,25 +678,27 @@ onMounted(() => {
   flex: 1;
   display: flex;
   overflow: auto;
+  position: relative;
 }
 
 .time-labels {
-  width: 80px;
-  min-width: 80px;
+  width: 50px;
+  min-width: 50px;
   border-right: 1px solid #e4e7ed;
   background: #fafafa;
   position: sticky;
   left: 0;
-  z-index: 5;
+  z-index: 10;
+  flex-shrink: 0;
 }
 
 .time-label {
-  height: 40px;
+  height: 28px;
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 2px;
-  font-size: 11px;
+  padding-top: 1px;
+  font-size: 10px;
   color: #909399;
   border-bottom: 1px solid #ebeef5;
 }
@@ -723,7 +726,8 @@ onMounted(() => {
 
 .grid-column {
   flex: 1;
-  min-width: 100px;
+  min-width: 70px;
+  max-width: 120px;
   display: flex;
   flex-direction: column;
   border-right: 1px solid #ebeef5;
@@ -734,14 +738,14 @@ onMounted(() => {
 }
 
 .grid-cell {
-  height: 40px;
+  height: 28px;
   border-bottom: 1px solid #ebeef5;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.15s ease;
 }
 
 .grid-cell:hover {
-  background: rgba(64, 158, 255, 0.1);
+  background: rgba(64, 158, 255, 0.08);
 }
 
 .grid-cell.is-current-hour {
@@ -766,24 +770,26 @@ onMounted(() => {
 
 .event-bar {
   position: absolute;
-  left: 4px;
-  right: 4px;
-  border-radius: 4px;
-  padding: 2px 6px;
+  left: 2px;
+  right: 2px;
+  border-radius: 3px;
+  padding: 1px 4px;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: all 0.15s ease;
   background: #409eff;
   color: #fff;
-  font-size: 11px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  font-size: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
   z-index: 1;
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .event-bar:hover {
-  transform: scale(1.02);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  z-index: 20;
+  transform: translateY(-1px);
+  border-color: rgba(0, 0, 0, 0.15);
 }
 
 .event-bar.is-assigned {
@@ -792,7 +798,7 @@ onMounted(() => {
 
 .event-bar.is-urgent {
   background: linear-gradient(135deg, #f56c6c 0%, #f78989 100%);
-  animation: urgent-pulse 2s infinite;
+  animation: urgent-pulse 2s ease-in-out infinite;
 }
 
 .event-bar.is-high {
@@ -813,29 +819,30 @@ onMounted(() => {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  line-height: 1.2;
 }
 
 .event-time {
-  font-size: 10px;
+  font-size: 9px;
   opacity: 0.9;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  line-height: 1.1;
 }
 
 .event-card {
-  padding: 12px;
-  margin-bottom: 10px;
-  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: all 0.2s;
-  border-left: 4px solid #409eff;
+  transition: all 0.15s ease;
+  border-left: 3px solid #409eff;
   background: #f5f7fa;
 }
 
 .event-card:hover {
   background: #ecf5ff;
-  transform: translateX(4px);
 }
 
 .event-card.is-assigned {
@@ -850,31 +857,32 @@ onMounted(() => {
 .event-card-header {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
+  gap: 8px;
+  margin-bottom: 6px;
 }
 
 .event-card-title {
   font-weight: 600;
   color: #303133;
   flex: 1;
+  font-size: 14px;
 }
 
 .event-card-body {
-  padding-left: 4px;
+  padding-left: 2px;
 }
 
 .event-card-desc {
   color: #606266;
-  font-size: 13px;
-  margin-bottom: 6px;
+  font-size: 12px;
+  margin-bottom: 4px;
 }
 
 .event-card-info {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
+  gap: 3px;
+  font-size: 11px;
   color: #909399;
 }
 </style>
