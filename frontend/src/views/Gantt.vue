@@ -679,6 +679,7 @@ onMounted(() => {
   display: flex;
   overflow: auto;
   position: relative;
+  align-items: flex-start;
 }
 
 .time-labels {
@@ -690,6 +691,8 @@ onMounted(() => {
   left: 0;
   z-index: 10;
   flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .time-label {
@@ -701,6 +704,8 @@ onMounted(() => {
   font-size: 10px;
   color: #909399;
   border-bottom: 1px solid #ebeef5;
+  box-sizing: border-box;
+  flex-shrink: 0;
 }
 
 .time-label.is-current {
@@ -716,12 +721,8 @@ onMounted(() => {
 }
 
 .grid-lines {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
   display: flex;
+  position: relative;
 }
 
 .grid-column {
@@ -742,6 +743,7 @@ onMounted(() => {
   border-bottom: 1px solid #ebeef5;
   cursor: pointer;
   transition: background-color 0.15s ease;
+  box-sizing: border-box;
 }
 
 .grid-cell:hover {
